@@ -1,0 +1,6 @@
+,arithmetic_mean_of_unverified_printed_values
+dice,0.9550000000000001
+iou,0.9075000000000001
+recall,0.9275
+precision,0.97
+fps,68.5

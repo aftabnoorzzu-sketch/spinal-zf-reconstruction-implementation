@@ -1,0 +1,11 @@
+{
+  "parameters": 3346657,
+  "trainable_parameters": 3341793,
+  "nontrainable_parameters": 4864,
+  "parameters_m": 3.346657,
+  "conv_dense_macs": 13637779456,
+  "conv_dense_gflops": 27.275558912,
+  "weight_mib_float32": 12.766483306884766,
+  "activation_sum_mib_float32": 281.0,
+  "complexity_note": "Conv2D and Dense MACs, 2 FLOPs/MAC; BN, interpolation, activations, pooling excluded. Activation sum is not measured peak memory."
+}

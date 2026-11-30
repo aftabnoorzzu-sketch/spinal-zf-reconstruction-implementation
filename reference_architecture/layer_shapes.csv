@@ -1,0 +1,69 @@
+layer,type,input_shapes,output_shapes,parameters
+input_rgb,InputLayer,,"(None, 256, 256, 3)",0
+initial_conv,Conv2D,"(None, 256, 256, 3)","(None, 256, 256, 64)",1728
+initial_bn,BatchNormalization,"(None, 256, 256, 64)","(None, 256, 256, 64)",256
+initial_relu,Activation,"(None, 256, 256, 64)","(None, 256, 256, 64)",0
+hierarchy1_conv,Conv2D,"(None, 256, 256, 64)","(None, 128, 128, 128)",73728
+hierarchy1_bn,BatchNormalization,"(None, 128, 128, 128)","(None, 128, 128, 128)",512
+hierarchy1_relu,Activation,"(None, 128, 128, 128)","(None, 128, 128, 128)",0
+hierarchy2_conv,Conv2D,"(None, 128, 128, 128)","(None, 64, 64, 256)",294912
+hierarchy2_bn,BatchNormalization,"(None, 64, 64, 256)","(None, 64, 64, 256)",1024
+hierarchy2_relu,Activation,"(None, 64, 64, 256)","(None, 64, 64, 256)",0
+bottleneck_conv,Conv2D,"(None, 64, 64, 256)","(None, 32, 32, 256)",589824
+bottleneck_bn,BatchNormalization,"(None, 32, 32, 256)","(None, 32, 32, 256)",1024
+bottleneck_relu,Activation,"(None, 32, 32, 256)","(None, 32, 32, 256)",0
+spinal1_split,ChannelSplit,"(None, 32, 32, 256)","(None, 32, 32, 128); (None, 32, 32, 128)",0
+spinal1_first_conv,Conv2D,"(None, 32, 32, 128)","(None, 32, 32, 128)",16384
+spinal1_first_bn,BatchNormalization,"(None, 32, 32, 128)","(None, 32, 32, 128)",512
+spinal1_first_relu,Activation,"(None, 32, 32, 128)","(None, 32, 32, 128)",0
+spinal1_context,Concatenate,"(None, 32, 32, 128); (None, 32, 32, 128)","(None, 32, 32, 256)",0
+spinal1_second_conv,Conv2D,"(None, 32, 32, 256)","(None, 32, 32, 128)",32768
+spinal1_second_bn,BatchNormalization,"(None, 32, 32, 128)","(None, 32, 32, 128)",512
+spinal1_second_relu,Activation,"(None, 32, 32, 128)","(None, 32, 32, 128)",0
+spinal1_output,Concatenate,"(None, 32, 32, 128); (None, 32, 32, 128)","(None, 32, 32, 256)",0
+spinal2_split,ChannelSplit,"(None, 32, 32, 256)","(None, 32, 32, 128); (None, 32, 32, 128)",0
+spinal2_first_conv,Conv2D,"(None, 32, 32, 128)","(None, 32, 32, 128)",16384
+spinal2_first_bn,BatchNormalization,"(None, 32, 32, 128)","(None, 32, 32, 128)",512
+spinal2_first_relu,Activation,"(None, 32, 32, 128)","(None, 32, 32, 128)",0
+spinal2_context,Concatenate,"(None, 32, 32, 128); (None, 32, 32, 128)","(None, 32, 32, 256)",0
+spinal2_second_conv,Conv2D,"(None, 32, 32, 256)","(None, 32, 32, 128)",32768
+spinal2_second_bn,BatchNormalization,"(None, 32, 32, 128)","(None, 32, 32, 128)",512
+spinal2_second_relu,Activation,"(None, 32, 32, 128)","(None, 32, 32, 128)",0
+align_hierarchy,MaxPooling2D,"(None, 64, 64, 256)","(None, 32, 32, 256)",0
+spinal2_output,Concatenate,"(None, 32, 32, 128); (None, 32, 32, 128)","(None, 32, 32, 256)",0
+fusion_concat,Concatenate,"(None, 32, 32, 256); (None, 32, 32, 256)","(None, 32, 32, 512)",0
+fusion_projection_conv,Conv2D,"(None, 32, 32, 512)","(None, 32, 32, 256)",131072
+fusion_projection_bn,BatchNormalization,"(None, 32, 32, 256)","(None, 32, 32, 256)",1024
+fusion_projection_relu,Activation,"(None, 32, 32, 256)","(None, 32, 32, 256)",0
+residual_fusion,Add,"(None, 32, 32, 256); (None, 32, 32, 256)","(None, 32, 32, 256)",0
+zf_a_conv,Conv2D,"(None, 32, 32, 256)","(None, 32, 32, 256)",589824
+zf_a_bn,BatchNormalization,"(None, 32, 32, 256)","(None, 32, 32, 256)",1024
+zf_a_relu,Activation,"(None, 32, 32, 256)","(None, 32, 32, 256)",0
+zf_b_conv,Conv2D,"(None, 32, 32, 256)","(None, 32, 32, 256)",589824
+zf_b_bn,BatchNormalization,"(None, 32, 32, 256)","(None, 32, 32, 256)",1024
+zf_b_relu,Activation,"(None, 32, 32, 256)","(None, 32, 32, 256)",0
+decoder1_up,UpSampling2D,"(None, 32, 32, 256)","(None, 64, 64, 256)",0
+decoder1_skip,Concatenate,"(None, 64, 64, 256); (None, 64, 64, 256)","(None, 64, 64, 512)",0
+decoder1_a_conv,Conv2D,"(None, 64, 64, 512)","(None, 64, 64, 128)",589824
+decoder1_a_bn,BatchNormalization,"(None, 64, 64, 128)","(None, 64, 64, 128)",512
+decoder1_a_relu,Activation,"(None, 64, 64, 128)","(None, 64, 64, 128)",0
+decoder1_b_conv,Conv2D,"(None, 64, 64, 128)","(None, 64, 64, 128)",147456
+decoder1_b_bn,BatchNormalization,"(None, 64, 64, 128)","(None, 64, 64, 128)",512
+decoder1_b_relu,Activation,"(None, 64, 64, 128)","(None, 64, 64, 128)",0
+decoder2_up,UpSampling2D,"(None, 64, 64, 128)","(None, 128, 128, 128)",0
+decoder2_skip,Concatenate,"(None, 128, 128, 128); (None, 128, 128, 128)","(None, 128, 128, 256)",0
+decoder2_a_conv,Conv2D,"(None, 128, 128, 256)","(None, 128, 128, 64)",147456
+decoder2_a_bn,BatchNormalization,"(None, 128, 128, 64)","(None, 128, 128, 64)",256
+decoder2_a_relu,Activation,"(None, 128, 128, 64)","(None, 128, 128, 64)",0
+decoder2_b_conv,Conv2D,"(None, 128, 128, 64)","(None, 128, 128, 64)",36864
+decoder2_b_bn,BatchNormalization,"(None, 128, 128, 64)","(None, 128, 128, 64)",256
+decoder2_b_relu,Activation,"(None, 128, 128, 64)","(None, 128, 128, 64)",0
+decoder3_up,UpSampling2D,"(None, 128, 128, 64)","(None, 256, 256, 64)",0
+decoder3_skip,Concatenate,"(None, 256, 256, 64); (None, 256, 256, 64)","(None, 256, 256, 128)",0
+decoder3_a_conv,Conv2D,"(None, 256, 256, 128)","(None, 256, 256, 32)",36864
+decoder3_a_bn,BatchNormalization,"(None, 256, 256, 32)","(None, 256, 256, 32)",128
+decoder3_a_relu,Activation,"(None, 256, 256, 32)","(None, 256, 256, 32)",0
+decoder3_b_conv,Conv2D,"(None, 256, 256, 32)","(None, 256, 256, 32)",9216
+decoder3_b_bn,BatchNormalization,"(None, 256, 256, 32)","(None, 256, 256, 32)",128
+decoder3_b_relu,Activation,"(None, 256, 256, 32)","(None, 256, 256, 32)",0
+polyp_probability,Conv2D,"(None, 256, 256, 32)","(None, 256, 256, 1)",33

@@ -1,0 +1,49 @@
+dataset,model,dice,iou,recall,precision,fps,source_table,status
+CVC-ClinicDB,Attention U-Net,0.90,0.82,0.87,0.94,16,2,reported_unverified
+CVC-ClinicDB,U-Net,0.91,0.84,0.92,0.92,14,2,reported_unverified
+CVC-ClinicDB,MKDC-Net,0.93,0.92,0.86,0.92,51,2,reported_unverified
+CVC-ClinicDB,FA-Net,0.91,0.86,0.86,0.92,33,2,reported_unverified
+CVC-ClinicDB,ResU-Net,0.84,0.72,0.79,0.90,25,2,reported_unverified
+CVC-ClinicDB,DDA-Net,0.80,0.75,0.82,0.89,65,2,reported_unverified
+CVC-ClinicDB,DeepLabV3+,0.93,0.88,0.86,0.95,26,2,reported_unverified
+CVC-ClinicDB,HS-Net,0.94,0.90,0.86,0.95,35,2,reported_unverified
+CVC-ClinicDB,CFA-Net,0.93,0.88,0.80,0.92,25,2,reported_unverified
+CVC-ClinicDB,Pra-Net,0.89,0.84,0.83,0.90,50,2,reported_unverified
+CVC-ClinicDB,Polyp-PVT,0.93,0.88,0.94,0.88,15,2,reported_unverified
+CVC-ClinicDB,Proposed (Spinal ZF),0.96,0.92,0.95,0.97,70,2,reported_unverified
+CVC-ColonDB,Attention U-Net,0.81,0.68,0.76,0.92,16,3,reported_unverified
+CVC-ColonDB,U-Net,0.90,0.82,0.88,0.96,13,3,reported_unverified
+CVC-ColonDB,MKDC-Net,0.93,0.88,0.88,0.94,55,3,reported_unverified
+CVC-ColonDB,FA-Net,0.89,0.82,0.90,0.91,28,3,reported_unverified
+CVC-ColonDB,ResU-Net,0.77,0.63,0.65,0.93,25,3,reported_unverified
+CVC-ColonDB,DDA-Net,0.87,0.84,0.88,0.87,55,3,reported_unverified
+CVC-ColonDB,DeepLabV3+,0.93,0.88,0.87,0.96,24,3,reported_unverified
+CVC-ColonDB,HS-Net,0.81,0.73,0.87,0.96,24,3,reported_unverified
+CVC-ColonDB,CFA-Net,0.74,0.66,0.68,0.89,23,3,reported_unverified
+CVC-ColonDB,Pra-Net,0.70,0.64,0.77,0.80,50,3,reported_unverified
+CVC-ColonDB,Polyp-PVT,0.80,0.72,0.81,0.78,15,3,reported_unverified
+CVC-ColonDB,Proposed (Spinal ZF),0.96,0.92,0.95,0.97,68,3,reported_unverified
+Kvasir-SEG,Attention U-Net,0.77,0.63,0.82,0.87,25,4,reported_unverified
+Kvasir-SEG,U-Net,0.85,0.74,0.83,0.96,12,4,reported_unverified
+Kvasir-SEG,MKDC-Net,0.85,0.79,0.75,0.81,51,4,reported_unverified
+Kvasir-SEG,FA-Net,0.83,0.77,0.86,0.90,31,4,reported_unverified
+Kvasir-SEG,ResU-Net,0.63,0.46,0.50,0.81,16,4,reported_unverified
+Kvasir-SEG,DDA-Net,0.84,0.80,0.83,0.86,62,4,reported_unverified
+Kvasir-SEG,DeepLabV3+,0.90,0.83,0.85,0.97,23,4,reported_unverified
+Kvasir-SEG,HS-Net,0.81,0.84,0.85,0.97,23,4,reported_unverified
+Kvasir-SEG,CFA-Net,0.73,0.65,0.66,0.85,24,4,reported_unverified
+Kvasir-SEG,Pra-Net,0.62,0.56,0.74,0.80,50,4,reported_unverified
+Kvasir-SEG,Polyp-PVT,0.78,0.70,0.76,0.80,15,4,reported_unverified
+Kvasir-SEG,Proposed (Spinal ZF),0.95,0.90,0.93,0.97,68,4,reported_unverified
+ETIS-LARIB,Attention U-Net,0.77,0.63,0.82,0.87,25,5,reported_unverified
+ETIS-LARIB,U-Net,0.85,0.74,0.83,0.96,12,5,reported_unverified
+ETIS-LARIB,MKDC-Net,0.85,0.79,0.75,0.81,51,5,reported_unverified
+ETIS-LARIB,FA-Net,0.83,0.77,0.86,0.90,31,5,reported_unverified
+ETIS-LARIB,ResU-Net,0.63,0.46,0.50,0.81,16,5,reported_unverified
+ETIS-LARIB,DDA-Net,0.84,0.80,0.83,0.86,62,5,reported_unverified
+ETIS-LARIB,DeepLabV3+,0.90,0.83,0.85,0.97,23,5,reported_unverified
+ETIS-LARIB,HS-Net,0.81,0.84,0.85,0.97,23,5,reported_unverified
+ETIS-LARIB,CFA-Net,0.73,0.65,0.66,0.85,24,5,reported_unverified
+ETIS-LARIB,Pra-Net,0.62,0.56,0.74,0.80,50,5,reported_unverified
+ETIS-LARIB,Polyp-PVT,0.78,0.70,0.76,0.80,15,5,reported_unverified
+ETIS-LARIB,Proposed (Spinal ZF),0.95,0.89,0.88,0.97,68,5,reported_unverified

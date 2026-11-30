@@ -1,0 +1,5 @@
+dataset,published_dice,published_iou,protocol,source
+CVC-ClinicDB,0.899,0.849,original_PraNet_protocol,https://arxiv.org/pdf/2006.11392
+CVC-ColonDB,0.709,0.640,original_PraNet_unseen_test,https://arxiv.org/pdf/2006.11392
+Kvasir-SEG,0.898,0.840,original_PraNet_protocol,https://arxiv.org/pdf/2006.11392
+ETIS-LARIB,0.628,0.567,original_PraNet_unseen_test,https://arxiv.org/pdf/2006.11392
