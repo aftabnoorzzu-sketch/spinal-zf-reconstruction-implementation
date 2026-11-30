@@ -1,0 +1,193 @@
+# Spinal ZF reconstruction configuration v1.0
+# Source: manuscript Sections 3.1–3.12 and Equations (1)–(8).
+# This is a post-publication reconstruction, not the unreleased original implementation.
+# Text/equations are prioritized. Figure-only dimensions are treated as assumptions,
+# not as confirmed original layer settings.
+
+metadata:
+  model_name: "Spinal ZF-inspired colorectal polyp segmentation"
+  reconstruction: true
+  status: "runnable_reference_implementation_with_explicit_assumptions"
+  primary_source: "A_Spinal_ZF_BMC_Revised (3).docx"
+  source_sections: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"]
+  source_equations: ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)"]
+
+input:
+  height: 256
+  width: 256
+  channels: 3
+  mask_channels: 1
+  image_dtype: "float32"
+  image_normalization: "divide_by_255"
+  normalized_range: [0.0, 1.0]
+
+encoder:
+  initial_feature_extraction:
+    operation: "Conv2D + BatchNormalization + ReLU"
+    filters: 64
+    kernel_size: 3
+    stride: 1
+    padding: "same"
+    status: "assumption_for_filters_stride_padding_activation; 64 channels are shown in Figure 2"
+    output_symbol: "F0"
+  hierarchical_stage_1:
+    operation: "Conv2D(3x3) + BatchNormalization + ReLU"
+    filters: 128
+    kernel_size: 3
+    stride: 2
+    padding: "same"
+    status: "3x3 + BN + ReLU specified in text; 128 channels and stride 2 inferred from Figure 2"
+    output_symbol: "F1"
+  hierarchical_stage_2:
+    operation: "Conv2D(3x3) + BatchNormalization + ReLU"
+    filters: 256
+    kernel_size: 3
+    stride: 2
+    padding: "same"
+    status: "3x3 + BN + ReLU specified in text; 256 channels and stride 2 inferred from Figure 2"
+    output_symbol: "F2"
+
+spinalnet:
+  stacked_blocks: 2
+  segments_per_block: 2
+  hidden_units_per_segment: 128
+  dense_equivalent: "per-pixel Dense implemented as 1x1 Conv2D to preserve spatial coordinates"
+  activation: "ReLU"
+  output_channels: 256
+  parameter_sharing_between_blocks: false
+  input_symbol_block_1: "F2"
+  output_symbol_block_1: "S1"
+  input_symbol_block_2: "S1"
+  output_symbol_block_2: "S2"
+  spatial_resolution_policy: "preserve F2 spatial dimensions (64x64 under the chosen encoder strides)"
+  status: "two blocks and two dense transformation stages follow written method; k=2, hidden width, ReLU, independent weights, and pointwise spatial-preserving implementation are explicit reconstruction assumptions"
+  figure_conflict: "Figure 2 labels the SpinalNet feature as 32x32x256, whereas the written method says the learnable reshape returns to the original spatial dimensions and does not specify a pooling operation. This implementation preserves F2 at 64x64."
+  equations: ["(3)", "(4)", "(5)", "(6)"]
+
+spinal_zf_fusion:
+  concatenate_inputs: ["F2", "S2"]
+  concatenation_axis: "channels"
+  projection:
+    operation: "Conv2D"
+    filters: 256
+    kernel_size: 1
+    stride: 1
+    padding: "same"
+    batch_normalization: true
+    activation: "ReLU"
+  residual_add: "projected_concat + S2"
+  number_of_equation_defined_fusion_operations: 1
+  status: "operations follow Equations (7) and (8); output channels set to 256 to satisfy residual shape"
+
+zf_refinement:
+  layers: 2
+  each_layer:
+    operation: "Conv2D + BatchNormalization + ReLU"
+    filters: 256
+    kernel_size: 3
+    stride: 1
+    padding: "same"
+  status: "custom convolutional refinement follows Section 3.9; two 3x3 layers and 256 filters are implementation assumptions, not fully specified in manuscript"
+
+decoder:
+  stages: 2
+  upsampling:
+    method: "bilinear"
+    scale_factor: 2
+  skip_features: ["F1", "F0"]
+  stage_1:
+    filters: 128
+    convolution_layers: 2
+    kernel_size: 3
+    padding: "same"
+    normalization: "BatchNormalization"
+    activation: "ReLU"
+  stage_2:
+    filters: 64
+    convolution_layers: 2
+    kernel_size: 3
+    padding: "same"
+    normalization: "BatchNormalization"
+    activation: "ReLU"
+  output:
+    operation: "Conv2D"
+    filters: 1
+    kernel_size: 1
+    activation: "sigmoid"
+  status: "bilinear x2, skip concatenation, two Conv-BN-ReLU layers per stage, and sigmoid head follow Section 3.10; two stages and channel schedule are assumptions"
+
+ablation:
+  no_hierarchical:
+    definition: "replace each 3x3 hierarchical block with a 1x1 stride-2 projection to preserve tensor shapes"
+  no_spinal:
+    definition: "bypass both SpinalNet blocks and use F2 as S2"
+  no_fusion:
+    definition: "bypass Equation (7)–(8) fusion and pass S2 to ZF refinement"
+  no_zf:
+    definition: "bypass the custom ZF refinement module"
+  status: "operational ablation definitions; must be reported exactly as implemented"
+
+training:
+  optimizer: "Adam"
+  learning_rate: 0.0001
+  batch_size: 16
+  max_epochs: 50
+  loss: "binary_cross_entropy + dice_loss"
+  bce_weight: 1.0
+  dice_weight: 1.0
+  early_stopping:
+    monitor: "val_loss"
+    patience: 10
+    restore_best_weights: true
+  reduce_lr:
+    monitor: "val_loss"
+    factor: 0.5
+    patience: 3
+    patience_status: "assumption; manuscript does not state scheduler patience"
+  augmentation:
+    horizontal_flip_probability: 0.5
+    vertical_flip_probability: 0.5
+    rotation_degrees: [-15, 15]
+    brightness_delta: 0.1
+    random_dropout:
+      enabled: false
+      reason: "mentioned in manuscript but implementation/rate not specified"
+  split:
+    train_test_ratio: "90:10"
+    validation_fraction_of_development: 0.1
+    validation_status: "explicit reconstruction protocol; manuscript does not specify validation fraction"
+    split_unit: "group_id_if_available_otherwise_image"
+    seed: 17
+
+evaluation:
+  threshold: 0.5
+  threshold_status: "implementation default; manuscript does not specify threshold"
+  metrics: ["Dice", "IoU", "Precision", "Recall"]
+  per_image_average: true
+  fps:
+    batch_size: 1
+    input_resolution: [256, 256]
+    timed_iterations: 1000
+    warmup_iterations: 50
+    note: "measure on actual Colab GPU; do not transfer Tesla V100 values to another GPU"
+
+reconstruction_assumptions:
+  - "Initial convolution: 64 filters, 3x3, stride 1, same padding, ReLU."
+  - "Hierarchical stages use 128 and 256 filters with stride 2, based on dimensions shown in Figure 2."
+  - "Two SpinalNet blocks are stacked as stated in Sections 3.2 and 3.6."
+  - "Two SpinalNet segments are used per block, interpreting the two dense transformation stages in Section 3.6 as k=2."
+  - "SpinalNet dense transforms are implemented per spatial location using 1x1 convolutions so H and W are retained; this is not explicitly specified by the paper."
+  - "SpinalNet hidden width is 128 per segment, producing 256 output channels."
+  - "SpinalNet blocks use independent weights."
+  - "ZF refinement uses two 3x3 Conv-BN-ReLU layers with 256 channels."
+  - "Decoder uses two upsampling stages with 128 and 64 channels and skips F1 and F0."
+  - "Random dropout augmentation is omitted because its type and rate are not specified."
+  - "Validation uses 10% of the development partition; this is not specified in the manuscript."
+  - "Binary prediction threshold is 0.5; this is not specified in the manuscript."
+  - "The written method defines one equation-based Spinal ZF fusion operation; Figure 2 depicts two fusion layers. This implementation follows Equations (7)–(8)."
+
+reported_unverified:
+  manuscript_parameters: 3670000
+  manuscript_gflops: 24.85
+  manuscript_fps_claim: 70
+  status: "not_reproduced_and_not_used_as_targets"

@@ -1,0 +1,1 @@
+dataset,model,seed,n_test_images,dice_mean,dice_std,iou_mean,iou_std,precision_mean,precision_std,recall_mean,recall_std,fps,parameters,status

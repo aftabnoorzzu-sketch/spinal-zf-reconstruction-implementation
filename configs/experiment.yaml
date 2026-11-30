@@ -1,0 +1,41 @@
+datasets:
+  expected_names:
+    - "CVC-ClinicDB"
+    - "CVC-ColonDB"
+    - "Kvasir-SEG"
+    - "ETIS-LARIB"
+  image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+  mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+
+split:
+  test_fraction: 0.10
+  validation_fraction_of_development: 0.10
+  seed: 17
+  group_column: "group_id"
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.0001
+  early_stopping_patience: 10
+  reduce_lr_factor: 0.5
+  reduce_lr_patience: 3  # Assumption: manuscript does not specify this value.
+
+evaluation:
+  threshold: 0.5  # Assumption: manuscript does not specify a binary threshold.
+  warmup_iterations: 50
+  timed_iterations: 1000
+
+experiment_matrix:
+  seeds: [17, 42, 123]
+  models:
+    - "spinal_zf"
+    - "unet"
+    - "attention_unet"
+    - "resunet"
+    - "deeplabv3plus"
+    - "spinal_zf_no_hierarchical"
+    - "spinal_zf_no_spinal"
+    - "spinal_zf_no_fusion"
+    - "spinal_zf_no_zf"
+  note: "This nine-model matrix is a reproducible starting suite, not a complete reproduction of every named method in the manuscript comparison tables."

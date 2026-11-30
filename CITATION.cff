@@ -1,0 +1,5 @@
+cff-version: 1.2.0
+message: "If you use this reconstruction, cite the associated manuscript and identify this repository as a reconstructed implementation."
+title: "Spinal ZF Reconstruction Implementation"
+type: software
+repository-code: "https://github.com/aftabnoorzzu-sketch/spinal-zf-reconstruction-implementation"
